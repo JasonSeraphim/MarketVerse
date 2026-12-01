@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="10">
+    <title>MarketVerse Admin | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav aria-label="Admin navigation">
+        <p>WORKSPACE</p>
+        <a class="active" href="{% url 'dashboard:home' %}"><span>▦</span>Dashboard</a>
+        <a href="{% url 'dashboard:product_create' 'fashion' %}"><span>◇</span>Fashion</a>
+        <a href="{% url 'dashboard:product_create' 'grocery' %}"><span>♧</span>Grocery</a>
+        <a href="{% url 'dashboard:product_create' 'food' %}"><span>◉</span>Food</a>
+      </nav>
+      <a class="back-store" href="{% url 'products:homepage' %}">← Back to Store</a>
+    </aside>
+    <div class="admin-shell">
+      <header class="topbar">
+        <label class="top-search">
+          <span>⌕</span><input type="search"
+       placeholder="Search products or entries..."
+       aria-label="Search products or entries">
+        </label>
+        <div class="top-actions">
+          <time datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}</time><button type="button" aria-label="Notifications">♢<i aria-hidden="true">!</i></button><span class="avatar">AD</span>
+          <div>
+            <strong>Admin</strong><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      <main>
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}" role="alert">{{ message }}</div>
+        {% endfor %}
+        <header class="page-heading">
+          <div>
+            <p>OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <span>Manage your MarketVerse inventory and recent product entries.</span>
+          </div>
+          <button type="button">This Week⌄</button>
+        </header>
+        <section class="stats" aria-label="Inventory summary">
+          <article>
+            <span class="stat-icon blue">▤</span>
+            <div>
+              <p>Total Entries</p>
+              <strong>{{ total_count }}</strong><small>All inventory products</small>
+            </div>
+          </article>
+          <article>
+            <span class="stat-icon dark">◇</span>
+            <div>
+              <p>Fashion Products</p>
+              <strong>{{ counts.fashion }}</strong><small>Clothing and variants</small>
+            </div>
+          </article>
+          <article>
+            <span class="stat-icon green">♧</span>
+            <div>
+              <p>Grocery Products</p>
+              <strong>{{ counts.grocery }}</strong><small>Fresh and packaged</small>
+            </div>
+          </article>
+          <article>
+            <span class="stat-icon orange">◉</span>
+            <div>
+              <p>Food Products</p>
+              <strong>{{ counts.food }}</strong><small>Meals and beverages</small>
+            </div>
+          </article>
+        </section>
+        <section class="panel add-products">
+          <header class="panel-heading">
+            <div>
+              <p>QUICK ACTION</p>
+              <h2>Add New Product</h2>
+              <span>Select the type of product you want to add to MarketVerse.</span>
+            </div>
+          </header>
+          <div class="category-cards">
+            <article class="fashion-card">
+              <div class="category-icon">◇</div>
+              <div>
+                <small>FASHION</small>
+                <h3>Fashion</h3>
+                <p>Add clothing items with sizes, colours, pricing and inventory details.</p>
+              </div>
+              <a href="{% url 'dashboard:product_create' 'fashion' %}">Add Fashion Product <span>→</span></a>
+            </article>
+            <article class="grocery-card">
+              <div class="category-icon">♧</div>
+              <div>
+                <small>GROCERY</small>
+                <h3>Grocery</h3>
+                <p>Add fresh produce, staples, beverages and packaged goods.</p>
+              </div>
+              <a href="{% url 'dashboard:product_create' 'grocery' %}">Add Grocery Product <span>→</span></a>
+            </article>
+            <article class="food-card">
+              <div class="category-icon">◉</div>
+              <div>
+                <small>FOOD</small>
+                <h3>Food</h3>
+                <p>Add meals, desserts, drinks and ready-to-serve menu items.</p>
+              </div>
+              <a href="{% url 'dashboard:product_create' 'food' %}">Add Food Product <span>→</span></a>
+            </article>
+          </div>
+        </section>
+        <section class="panel recent-entries">
+          <header class="panel-heading table-heading">
+            <div>
+              <p>INVENTORY</p>
+              <h2>Recent Entries</h2>
+              <span>Recently added products across all categories.</span>
+            </div>
+            <div class="table-tools">
+              <label>
+                <span>⌕</span><input type="search"
+       placeholder="Search entries..."
+       aria-label="Search entries">
+              </label>
+              <select aria-label="Filter category">
+                <option>All Categories</option>
+                <option>Fashion</option>
+                <option>Grocery</option>
+                <option>Food</option>
+              </select>
+              <button type="button">Export</button>
+            </div>
+          </header>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product ID</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Subcategory</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Added On</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for product in products %}
+                  <tr>
+                    <td>
+                      <code>{{ product.product_id }}</code>
+                    </td>
+                    <td>
+                      <strong>{{ product.name }}</strong>
+                    </td>
+                    <td>
+                      <span class="category {{ product.category.slug }}">{{ product.category.name }}</span>
+                    </td>
+                    <td>{{ product.subcategory.name|default:"—" }}</td>
+                    <td>
+                      ₹{{ product.current_price }}
+                      {% if product.unit %}
+                        /{{ product.unit }}
+                      {% endif %}
+                    </td>
+                    <td>{{ product.total_stock }}</td>
+                    <td>
+                      <span class="status {{ product.inventory_status_class }}">{{ product.inventory_status }}</span>
+                    </td>
+                    <td>{{ product.created_at|date:"d M Y" }}</td>
+                    <td>
+                      <a href="{% url 'dashboard:product_edit' product.id %}">Edit</a>
+                      <form method="post" action="{% url 'dashboard:deactivate' product.id %}">
+                        {% csrf_token %}
+                        <button class="more"
+                                type="submit"
+                                aria-label="Deactivate {{ product.name }}">Deactivate</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td class="empty-table" colspan="9">
+                      <strong>No products have been added yet.</strong><span>Add your first product to get started.</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <footer class="table-footer">
+            <span>Showing {{ products|length }} of {{ total_count }} entries</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

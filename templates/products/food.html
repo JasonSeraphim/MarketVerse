@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="MarketVerse Food — freshly prepared meals for every craving.">
+    <title>MarketVerse | Food</title>
+    <link rel="stylesheet" href="{% static 'css/customer-navigation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/food.css' %}">
+  </head>
+  <body class="has-category-rail">
+    <header class="global-header">
+      <nav class="global-navbar page-container" aria-label="Primary navigation">
+        <a class="global-brand" href="{% url 'products:homepage' %}"><span>MARKET</span>VERSE</a>
+        <div class="global-links">
+          <a href="{% url 'products:homepage' %}">Home</a><a href="{% url 'products:fashion' %}">Fashion</a><a href="{% url 'products:grocery' %}">Grocery</a><a class="active" aria-current="page" href="{% url 'products:food' %}">Food</a><a href="{% url 'products:homepage' %}#about">About</a>
+        </div>
+        <div class="global-tools">
+          <label class="global-search">
+            <span>⌕</span><input type="search"
+       placeholder="Search MarketVerse"
+       aria-label="Search MarketVerse">
+          </label>
+          <a href="{% url 'products:wishlist' %}" aria-label="Wishlist">♡</a><a href="{% url 'cart:detail' %}" aria-label="Shopping bag">Bag</a><a href="{% url 'accounts:profile' %}">Account</a><a class="global-admin-link" href="{% url 'dashboard:home' %}">AD log</a>
+        </div>
+      </nav>
+    </header>
+    <nav class="category-side-nav food-rail" aria-label="Food page sections">
+      <a class="side-nav-link"
+         href="#food-home"
+         title="Food Home"
+         data-label="Food Home">⌂</a><a class="side-nav-link" href="#menu" title="Menu" data-label="Menu">▦</a><a class="side-nav-link"
+   href="#popular"
+   title="Popular"
+   data-label="Popular">★</a><a class="side-nav-link"
+   href="#featured"
+   title="Featured"
+   data-label="Featured">✦</a><a class="side-nav-link"
+   href="#services"
+   title="Services"
+   data-label="Services">◇</a><a class="side-nav-link"
+   href="#about"
+   title="About Food"
+   data-label="About">ⓘ</a>
+    </nav>
+    <main>
+      <section class="hero page-container" id="food-home">
+        <div class="hero-copy">
+          <p class="eyebrow">Freshly made, always memorable</p>
+          <h1>
+            Delicious Food Is
+            <br>
+            Waiting For You
+          </h1>
+          <p>Discover freshly prepared meals, comforting favourites and desserts made for every craving.</p>
+          <div class="button-row">
+            <a class="btn primary" href="#menu">Food Menu</a><a class="btn secondary" href="#dishes">Explore Meals</a>
+          </div>
+          <div class="hero-note">
+            <span>4.9 ★</span>
+            <p>
+              Loved by food lovers
+              <br>
+              across the city.
+            </p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <span class="round-text">FRESH · COLOURFUL · DELICIOUS ·</span>
+          <div class="food-glow"></div>
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+               alt="Colourful bowl filled with fresh vegetables and grains"><span class="ingredient one">Fresh</span><span class="ingredient two">Made Daily</span>
+        </div>
+      </section>
+      <section class="top-list page-container" id="popular">
+        <header class="section-heading">
+          <p>Our favourites</p>
+          <h2>Top List</h2>
+          <span>Our Most Loved Dishes</span>
+        </header>
+        <div class="top-grid">
+          <article>
+            <div class="dish-photo">
+              <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&amp;fit=crop&amp;w=700&amp;q=90"
+                   alt="Creamy prawn noodles with fresh herbs">
+            </div>
+            <div class="rating">★ 8.7</div>
+            <h3>Creamy Prawn Noodles</h3>
+            <p>Fresh noodles with herbs, vegetables and prawns.</p>
+            <footer>
+              <strong>₹299</strong><button type="button" aria-label="Add Creamy Prawn Noodles">＋</button>
+            </footer>
+          </article>
+          <article class="featured">
+            <div class="dish-photo">
+              <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=700&amp;q=90"
+                   alt="Spicy seafood noodle bowl with egg">
+            </div>
+            <div class="rating">★ 9.2</div>
+            <h3>Spicy Seafood Bowl</h3>
+            <p>Noodles with seafood, egg and our signature broth.</p>
+            <footer>
+              <strong>₹349</strong><button type="button" aria-label="Add Spicy Seafood Bowl">＋</button>
+            </footer>
+          </article>
+          <article>
+            <div class="dish-photo">
+              <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&amp;fit=crop&amp;w=700&amp;q=90"
+                   alt="Thai herb noodles with prawns">
+            </div>
+            <div class="rating">★ 8.5</div>
+            <h3>Thai Herb Noodles</h3>
+            <p>Aromatic noodles with prawns and fresh herbs.</p>
+            <footer>
+              <strong>₹329</strong><button type="button" aria-label="Add Thai Herb Noodles">＋</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+      <section class="feature-story page-container" id="about">
+        <div class="fries-image">
+          <div class="splash" aria-hidden="true"></div>
+          <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+               alt="Golden crispy French fries served fresh">
+        </div>
+        <div>
+          <p class="eyebrow">The perfect side</p>
+          <h2>
+            Perfectly Crispy,
+            <br>
+            Every Single Time
+          </h2>
+          <p>Golden, crunchy and freshly prepared. Our sides are crafted for the perfect bite.</p>
+          <a class="text-link" href="#menu">Explore Sides →</a>
+        </div>
+      </section>
+      <section class="menu-categories page-container" id="menu">
+        <header class="section-heading">
+          <p>Find your favourite</p>
+          <h2>Explore Our Menu</h2>
+          <span>Something wonderful for every mood.</span>
+        </header>
+        <div class="category-grid">
+          <a href="#dishes">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                 alt="Wholesome freshly prepared meals">
+            <div>
+              <span>01</span>
+              <h3>Meals</h3>
+              <p>Wholesome favourites, made fresh.</p>
+              <strong>Explore →</strong>
+            </div>
+          </a><a href="#dishes">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                 alt="Rich chocolate dessert">
+            <div>
+              <span>02</span>
+              <h3>Desserts</h3>
+              <p>Sweet endings worth saving room for.</p>
+              <strong>Explore →</strong>
+            </div>
+          </a><a href="#dishes">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                 alt="Refreshing colourful beverages">
+            <div>
+              <span>03</span>
+              <h3>Beverages</h3>
+              <p>Cool, bright and refreshing.</p>
+              <strong>Explore →</strong>
+            </div>
+          </a><a href="#dishes">
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                 alt="Fresh quick bites and snacks">
+            <div>
+              <span>04</span>
+              <h3>Quick Bites</h3>
+              <p>Big flavour when time is short.</p>
+              <strong>Explore →</strong>
+            </div>
+          </a>
+        </div>
+      </section>
+      <span id="featured"></span>
+      <section class="dishes" id="dishes">
+        <div class="page-container">
+          <header class="section-heading left">
+            <p>Prepared with care</p>
+            <h2>Made For Every Craving</h2>
+            <span>Fresh ingredients, generous flavour.</span>
+          </header>
+          {% if database_error %}
+            <p class="database-message" role="alert">{{ database_error }}</p>
+          {% endif %}
+          <div class="dish-grid"
+               data-product-grid
+               data-category="food"
+               data-api="{% url 'products:products_api' 'food' %}"
+               data-placeholder="{{ placeholder_image }}">
+            {% for product in products %}
+              <article>
+                <div>
+                  <span>{{ product.availability_status|default:"Available" }}</span><img src="{{ product.primary_image_url|default:placeholder_image }}"
+     alt="{{ product.name }}">
+                </div>
+                <p>
+                  {{ product.subcategory.name }}
+                  {% if product.food_type %}
+                    · {{ product.food_type }}
+                  {% endif %}
+                </p>
+                <h3>
+                  <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                </h3>
+                <footer>
+                  <strong>₹{{ product.current_price }}
+                    {% if product.unit %}
+                      / {{ product.unit }}
+                    {% endif %}
+                  </strong>
+                  <button type="button"
+                          data-add-product="{{ product.id }}"
+                          aria-label="Add {{ product.name }}">＋</button>
+                </footer>
+              </article>
+            {% empty %}
+              <div class="empty-state">
+                <strong>No Food items have been added yet.</strong><span>Fresh dishes will appear here after they are added.</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+      <section class="promo-banner page-container">
+        <div>
+          <p>MORE FLAVOUR, MORE JOY</p>
+          <h2>
+            Made Fresh.
+            <br>
+            Made Delicious.
+          </h2>
+          <span>Discover meals prepared for the moments you crave most.</span><a class="btn dark"
+   href="#menu">Explore Menu →</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1400&amp;q=90"
+             alt="A colourful spread of freshly prepared dishes">
+      </section>
+      <section class="services page-container" id="services">
+        <header class="section-heading">
+          <p>Thoughtful at every step</p>
+          <h2>Our Services</h2>
+        </header>
+        <div>
+          <article>
+            <span>▣</span><strong>Online Ordering</strong><small>Simple and convenient</small>
+          </article>
+          <article>
+            <span>⌒</span><strong>Catering</strong><small>For every occasion</small>
+          </article>
+          <article>
+            <span>◎</span><strong>Membership</strong><small>More for food lovers</small>
+          </article>
+          <article>
+            <span>▰</span><strong>Delivery</strong><small>Warm and on time</small>
+          </article>
+          <article>
+            <span>♨</span><strong>Fresh Preparation</strong><small>Made every day</small>
+          </article>
+          <article>
+            <span>○</span><strong>Customer Support</strong><small>Here when needed</small>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-grid page-container">
+        <div>
+          <a class="brand" href="{% url 'products:homepage' %}">MARKETVERSE <span>/ FOOD</span></a>
+          <p>Fresh food, warm moments and something delicious for every craving.</p>
+        </div>
+        <div>
+          <h3>Menu</h3>
+          <a href="#dishes">Meals</a><a href="#dishes">Desserts</a><a href="#dishes">Beverages</a>
+        </div>
+        <div>
+          <h3>Customer Care</h3>
+          <a href="#">Ordering</a><a href="#">Delivery</a><a href="#">Support</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#about">About</a><a href="#">Contact</a><a href="#">Privacy</a>
+        </div>
+        <div>
+          <h3>Newsletter</h3>
+          <input type="email"
+                 aria-label="Newsletter email"
+                 placeholder="Your email address"><button type="button">Subscribe →</button>
+        </div>
+      </div>
+      <div class="footer-bottom page-container">
+        <span>© 2026 MarketVerse Food</span><a href="{% url 'products:homepage' %}">Back to MarketVerse ↗</a>
+      </div>
+    </footer>
+    <script src="{% static 'js/customer-products.js' %}"></script>
+  </body>
+</html>

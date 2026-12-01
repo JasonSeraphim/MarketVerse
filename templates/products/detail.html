@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ product.name }} | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card wide detail-grid">
+    <div>
+      <img src="{{ product.primary_image_url|default:'https://placehold.co/800x900?text=MarketVerse' }}"
+           alt="{{ product.name }}">
+    </div>
+    <div>
+      <p>{{ product.category.name }} / {{ product.subcategory.name }}</p>
+      <h1>{{ product.name }}</h1>
+      <p>{{ product.description }}</p>
+      <h2>₹{{ product.current_price }}</h2>
+      {% if product.discount_percent %}
+        <p>{{ product.discount_percent }}% off</p>
+      {% endif %}
+      <p>{{ product.total_stock }} available · {{ product.rating }} ★ ({{ product.num_reviews }} reviews)</p>
+      {% if product.variants.exists %}
+        <label>
+          Size / colour
+          <select id="variant-select">
+            {% for variant in product.variants.all %}
+              {% if variant.is_active %}
+                <option value="{{ variant.id }}">{{ variant.size }} / {{ variant.color }} — {{ variant.stock }} left</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <button class="primary-button"
+              data-add-product="{{ product.id }}"
+              {% if product.variants.exists %} data-variant-select="variant-select" {% endif %}>Add to cart</button>
+      <form method="post"
+            action="{% url 'products:toggle_wishlist' product.id %}">
+        {% csrf_token %}
+        <button type="submit">♡ Wishlist</button>
+      </form>
+    </div>
+  </section>
+  <section class="app-card wide">
+    <h2>Customer reviews</h2>
+    {% for review in product.reviews.all %}
+      <article>
+        <strong>{{ review.user.username }} · {{ review.rating }} ★</strong>
+        <p>{{ review.comment }}</p>
+      </article>
+    {% empty %}
+      <p>No reviews yet.</p>
+    {% endfor %}
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'reviews:add' product.id %}">
+        {% csrf_token %}
+        <label>
+          Rating
+          <select name="rating">
+            {% for rating in "12345" %}
+              <option>{{ rating }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Comment
+          <textarea name="comment">
+
+</textarea>
+        </label>
+        <button>Submit review</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

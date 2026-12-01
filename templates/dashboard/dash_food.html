@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketVerse Admin | Add Food Product</title>
+    <link rel="stylesheet" href="{% static 'css/dash_food.css' %}">
+    <link rel="stylesheet" href="{% static 'css/integrations.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav aria-label="Admin navigation">
+        <p>WORKSPACE</p>
+        <a href="{% url 'dashboard:home' %}"><span>▦</span>Dashboard</a><a href="{% url 'dashboard:product_create' 'fashion' %}"><span>◇</span>Fashion</a><a href="{% url 'dashboard:product_create' 'grocery' %}"><span>♧</span>Grocery</a><a class="active" href="{% url 'dashboard:product_create' 'food' %}"><span>◉</span>Food</a>
+      </nav>
+      <a class="back-store" href="{% url 'products:homepage' %}">← Back to Store</a>
+    </aside>
+    <div class="admin-shell">
+      <header class="topbar">
+        <label class="top-search">
+          <span>⌕</span><input type="search"
+       placeholder="Search products or entries..."
+       aria-label="Search products or entries">
+        </label>
+        <div class="top-actions">
+          <time datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}</time><button type="button" aria-label="Notifications">♢<i aria-hidden="true">!</i></button><span class="avatar">AD</span>
+          <div>
+            <strong>Admin</strong><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'dashboard:home' %}">Dashboard</a><span>/</span><a href="{% url 'dashboard:product_create' 'food' %}">Food</a><span>/</span><strong>Add Product</strong>
+        </nav>
+        <header class="page-heading">
+          <div>
+            <p>FOOD INVENTORY</p>
+            <h1>Add Food Product</h1>
+            <span>Enter menu item information, pricing and availability.</span>
+          </div>
+          <div class="heading-actions">
+            <a class="data-button"
+               href="{% url 'dashboard:bulk_data' 'food' %}"><span aria-hidden="true">▦</span> Data</a><span class="category-mark">◉ FOOD</span>
+          </div>
+        </header>
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}" role="alert">{{ message }}</div>
+        {% endfor %}
+        {% if form.errors %}<div class="flash error" role="alert">{{ form.errors }}</div>{% endif %}
+        <form action="{% url 'dashboard:product_create' 'food' %}"
+              method="post"
+              enctype="multipart/form-data"
+              data-api="{% url 'dashboard:product_create' 'food' %}">
+          {% csrf_token %}
+          <section class="form-card">
+            <header>
+              <span>01</span>
+              <div>
+                <h2>Basic Information</h2>
+                <p>Describe the menu item and its category.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid">
+              <div>
+                <label for="food-name">Food Item Name</label>
+                <input id="food-name"
+                       name="name"
+                       type="text"
+                       placeholder="e.g. Creamy Alfredo Pasta"
+                       required>
+              </div>
+              <div>
+                <label for="food-subcategory">Subcategory</label>
+                <select id="food-subcategory" name="subcategory" required>
+                  <option value="">Select subcategory</option>
+                  <option>Meals</option>
+                  <option>Desserts</option>
+                  <option>Beverages</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="food-description">Description</label>
+                <textarea id="food-description" name="description" placeholder="Describe flavours, ingredients and serving details...">
+
+</textarea>
+              </div>
+              <div class="full">
+                <label for="food-tags">Tags</label>
+                <input id="food-tags"
+                       name="tags"
+                       type="text"
+                       placeholder="spicy, vegetarian, chef-special"><small>Separate tags with commas.</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>02</span>
+              <div>
+                <h2>Pricing &amp; Serving</h2>
+                <p>Set the selling price, discount and serving unit.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid three">
+              <div>
+                <label for="food-price">Price (₹)</label>
+                <input id="food-price"
+                       name="price"
+                       type="number"
+                       min="0"
+                       placeholder="349"
+                       required>
+              </div>
+              <div>
+                <label for="food-discount">Discount Percentage</label>
+                <input id="food-discount"
+                       name="discount"
+                       type="number"
+                       min="0"
+                       max="100"
+                       placeholder="10">
+              </div>
+              <div>
+                <label for="food-unit">Serving Unit</label>
+                <select id="food-unit" name="unit" required>
+                  <option value="">Select unit</option>
+                  <option>plate</option>
+                  <option>serving</option>
+                  <option>cup</option>
+                  <option>glass</option>
+                  <option>pc</option>
+                </select>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>03</span>
+              <div>
+                <h2>Availability</h2>
+                <p>Manage quantity, availability and preparation details.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid">
+              <div>
+                <label for="food-quantity">Available Quantity</label>
+                <input id="food-quantity"
+                       name="stock"
+                       type="number"
+                       min="0"
+                       placeholder="20"
+                       required>
+              </div>
+              <div>
+                <label for="food-availability">Availability Status</label>
+                <select id="food-availability" name="availability" required>
+                  <option>Available</option>
+                  <option>Limited</option>
+                  <option>Unavailable</option>
+                </select>
+              </div>
+              <div>
+                <label for="food-preparation">Preparation Time</label>
+                <input id="food-preparation"
+                       name="preparation_time"
+                       type="text"
+                       placeholder="e.g. 20 mins">
+              </div>
+              <div>
+                <label for="food-type">Food Type</label>
+                <select id="food-type" name="food_type">
+                  <option>Vegetarian</option>
+                  <option>Non-Vegetarian</option>
+                </select>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>04</span>
+              <div>
+                <h2>Product Media</h2>
+                <p>Upload the primary food image.</p>
+              </div>
+            </header>
+            <fieldset class="media-grid">
+              <div>
+                <label class="upload-placeholder" for="food-file">
+                  <span>⇧</span><strong>Choose an image file</strong><small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                </label>
+                <input class="hidden-file"
+                       id="food-file"
+                       name="product_image"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp">
+                <label for="food-image">Fallback Image URL (optional)</label>
+                <input id="food-image"
+                       name="image_url"
+                       type="url"
+                       placeholder="https://example.com/food-image.jpg"><small>The uploaded file is resized, compressed and stored in local Django media.</small>
+              </div>
+              <div class="image-preview">
+                <span>▧</span><strong>Food Preview</strong><small>Image ready after selection</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card status-card">
+            <header>
+              <span>05</span>
+              <div>
+                <h2>Item Status</h2>
+                <p>Choose how this menu item appears.</p>
+              </div>
+            </header>
+            <fieldset>
+              <label class="toggle-row">
+                <input name="featured"
+                       type="checkbox"><span><strong>Featured Item</strong><small>Highlight this dish in featured areas.</small></span>
+              </label>
+              <label class="toggle-row">
+                <input name="active"
+                       type="checkbox"
+                       checked><span><strong>Active Item</strong><small>Make this item visible to customers.</small></span>
+              </label>
+            </fieldset>
+          </section>
+          <footer class="form-actions">
+            <a href="{% url 'dashboard:home' %}">Cancel</a><button type="submit">Save Food Product</button>
+          </footer>
+        </form>
+      </main>
+    </div>
+    <script src="{% static 'js/product-form.js' %}"></script>
+  </body>
+</html>

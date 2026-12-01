@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}
+  Checkout | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card">
+    <h1>Checkout</h1>
+    <p>Address → Payment → Confirm</p>
+    {% if not user.addresses.exists %}
+      <p>
+        Add a delivery address in your <a href="{% url 'accounts:profile' %}">profile</a> before checkout.
+      </p>
+    {% else %}
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="totals">
+          <p>
+            <span>Subtotal</span><strong>₹{{ cart.subtotal }}</strong>
+          </p>
+          <p>
+            <span>Discount</span><strong>−₹{{ cart.discount_amount }}</strong>
+          </p>
+          <p>
+            <span>Total</span><strong>₹{{ cart.total }}</strong>
+          </p>
+        </div>
+        <button>Place order</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

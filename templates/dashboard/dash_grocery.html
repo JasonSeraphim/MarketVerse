@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketVerse Admin | Add Grocery Product</title>
+    <link rel="stylesheet" href="{% static 'css/dash_grocery.css' %}">
+    <link rel="stylesheet" href="{% static 'css/integrations.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav aria-label="Admin navigation">
+        <p>WORKSPACE</p>
+        <a href="{% url 'dashboard:home' %}"><span>▦</span>Dashboard</a><a href="{% url 'dashboard:product_create' 'fashion' %}"><span>◇</span>Fashion</a><a class="active" href="{% url 'dashboard:product_create' 'grocery' %}"><span>♧</span>Grocery</a><a href="{% url 'dashboard:product_create' 'food' %}"><span>◉</span>Food</a>
+      </nav>
+      <a class="back-store" href="{% url 'products:homepage' %}">← Back to Store</a>
+    </aside>
+    <div class="admin-shell">
+      <header class="topbar">
+        <label class="top-search">
+          <span>⌕</span><input type="search"
+       placeholder="Search products or entries..."
+       aria-label="Search products or entries">
+        </label>
+        <div class="top-actions">
+          <time datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}</time><button type="button" aria-label="Notifications">♢<i aria-hidden="true">!</i></button><span class="avatar">AD</span>
+          <div>
+            <strong>Admin</strong><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'dashboard:home' %}">Dashboard</a><span>/</span><a href="{% url 'dashboard:product_create' 'grocery' %}">Grocery</a><span>/</span><strong>Add Product</strong>
+        </nav>
+        <header class="page-heading">
+          <div>
+            <p>GROCERY INVENTORY</p>
+            <h1>Add Grocery Product</h1>
+            <span>Enter grocery information, pricing, unit and inventory details.</span>
+          </div>
+          <div class="heading-actions">
+            <a class="data-button"
+               href="{% url 'dashboard:bulk_data' 'grocery' %}"><span aria-hidden="true">▦</span> Data</a><span class="category-mark">♧ GROCERY</span>
+          </div>
+        </header>
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}" role="alert">{{ message }}</div>
+        {% endfor %}
+        {% if form.errors %}<div class="flash error" role="alert">{{ form.errors }}</div>{% endif %}
+        <form action="{% url 'dashboard:product_create' 'grocery' %}"
+              method="post"
+              enctype="multipart/form-data"
+              data-api="{% url 'dashboard:product_create' 'grocery' %}">
+          {% csrf_token %}
+          <section class="form-card">
+            <header>
+              <span>01</span>
+              <div>
+                <h2>Basic Information</h2>
+                <p>Describe the grocery product and its category.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid">
+              <div>
+                <label for="grocery-name">Product Name</label>
+                <input id="grocery-name"
+                       name="name"
+                       type="text"
+                       placeholder="e.g. Organic Bananas"
+                       required>
+              </div>
+              <div>
+                <label for="grocery-subcategory">Subcategory</label>
+                <select id="grocery-subcategory" name="subcategory" required>
+                  <option value="">Select subcategory</option>
+                  <option>Fruits &amp; Vegetables</option>
+                  <option>Staples</option>
+                  <option>Beverages</option>
+                  <option>Snacks &amp; Packaged Foods</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="grocery-description">Description</label>
+                <textarea id="grocery-description" name="description" placeholder="Describe freshness, quality and product details...">
+
+</textarea>
+              </div>
+              <div class="full">
+                <label for="grocery-tags">Tags</label>
+                <input id="grocery-tags"
+                       name="tags"
+                       type="text"
+                       placeholder="fresh, organic, everyday"><small>Separate tags with commas.</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>02</span>
+              <div>
+                <h2>Pricing &amp; Unit</h2>
+                <p>Set the price, discount and selling unit.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid three">
+              <div>
+                <label for="grocery-price">Price (₹)</label>
+                <input id="grocery-price"
+                       name="price"
+                       type="number"
+                       min="0"
+                       placeholder="79"
+                       required>
+              </div>
+              <div>
+                <label for="grocery-discount">Discount Percentage</label>
+                <input id="grocery-discount"
+                       name="discount"
+                       type="number"
+                       min="0"
+                       max="100"
+                       placeholder="10">
+              </div>
+              <div>
+                <label for="grocery-unit">Unit</label>
+                <select id="grocery-unit" name="unit" required>
+                  <option value="">Select unit</option>
+                  <option>kg</option>
+                  <option>g</option>
+                  <option>L</option>
+                  <option>ml</option>
+                  <option>pack</option>
+                  <option>pc</option>
+                </select>
+              </div>
+              <div>
+                <label for="grocery-quantity">Weight / Quantity Label</label>
+                <input id="grocery-quantity"
+                       name="quantity_label"
+                       type="text"
+                       placeholder="e.g. 1 kg or 6 pack">
+              </div>
+              <div>
+                <label for="grocery-brand">Brand</label>
+                <input id="grocery-brand"
+                       name="brand"
+                       type="text"
+                       placeholder="e.g. MarketVerse Organic">
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>03</span>
+              <div>
+                <h2>Inventory</h2>
+                <p>Enter available stock and the low-stock warning level.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid">
+              <div>
+                <label for="grocery-stock">Stock Quantity</label>
+                <input id="grocery-stock"
+                       name="stock"
+                       type="number"
+                       min="0"
+                       placeholder="50"
+                       required>
+              </div>
+              <div>
+                <label for="grocery-threshold">Low Stock Threshold</label>
+                <input id="grocery-threshold"
+                       name="low_stock_threshold"
+                       type="number"
+                       min="0"
+                       placeholder="10">
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>04</span>
+              <div>
+                <h2>Product Media</h2>
+                <p>Upload the primary grocery product image.</p>
+              </div>
+            </header>
+            <fieldset class="media-grid">
+              <div>
+                <label class="upload-placeholder" for="grocery-file">
+                  <span>⇧</span><strong>Choose an image file</strong><small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                </label>
+                <input class="hidden-file"
+                       id="grocery-file"
+                       name="product_image"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp">
+                <label for="grocery-image">Fallback Image URL (optional)</label>
+                <input id="grocery-image"
+                       name="image_url"
+                       type="url"
+                       placeholder="https://example.com/grocery-product.jpg"><small>The uploaded file is resized, compressed and stored in local Django media.</small>
+              </div>
+              <div class="image-preview">
+                <span>▧</span><strong>Product Preview</strong><small>Image ready after selection</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card status-card">
+            <header>
+              <span>05</span>
+              <div>
+                <h2>Additional Details</h2>
+                <p>Choose how this grocery product appears.</p>
+              </div>
+            </header>
+            <fieldset>
+              <label class="toggle-row">
+                <input name="organic" type="checkbox"><span><strong>Organic Product</strong><small>Mark this product as certified organic.</small></span>
+              </label>
+              <label class="toggle-row">
+                <input name="featured" type="checkbox"><span><strong>Featured Product</strong><small>Highlight this item in featured areas.</small></span>
+              </label>
+              <label class="toggle-row">
+                <input name="active" type="checkbox" checked><span><strong>Active Product</strong><small>Make this product visible to customers.</small></span>
+              </label>
+            </fieldset>
+          </section>
+          <footer class="form-actions">
+            <a href="{% url 'dashboard:home' %}">Cancel</a><button type="submit">Save Grocery Product</button>
+          </footer>
+        </form>
+      </main>
+    </div>
+    <script src="{% static 'js/product-form.js' %}"></script>
+  </body>
+</html>

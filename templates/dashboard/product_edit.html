@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}
+  Edit {{ product.name }} | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card">
+    <p>
+      <a href="{% url 'dashboard:home' %}">← Dashboard</a>
+    </p>
+    <h1>Edit {{ product.name }}</h1>
+    <p>Use Django Admin for inline fashion variant and multi-image management.</p>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}<button>Save changes</button>
+    </form>
+  </section>
+{% endblock %}

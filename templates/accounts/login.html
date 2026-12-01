@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}
+  Login | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card">
+    <h1>Welcome back</h1>
+    <p>Sign in to access your cart, wishlist and orders.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+      <button type="submit">Login</button>
+    </form>
+    <p>
+      New here? <a href="{% url 'accounts:signup' %}">Create an account</a>.
+    </p>
+  </section>
+{% endblock %}

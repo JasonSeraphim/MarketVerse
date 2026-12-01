@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ order.order_number }} | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card wide">
+    <h1>Order {{ order.order_number }}</h1>
+    <p>
+      <strong>{{ order.status }}</strong> · {{ order.created_at|date:"d M Y, H:i" }}
+    </p>
+    {% for item in order.items.all %}
+      <article class="line-item">
+        <div>
+          <strong>{{ item.product_name }}</strong>
+          <p>{{ item.variant_description }} · {{ item.quantity }} × ₹{{ item.unit_price }}</p>
+        </div>
+        <strong>₹{{ item.subtotal }}</strong>
+      </article>
+    {% endfor %}
+    <div class="totals">
+      <p>
+        <span>Subtotal</span><strong>₹{{ order.subtotal }}</strong>
+      </p>
+      <p>
+        <span>Discount</span><strong>−₹{{ order.discount_amount }}</strong>
+      </p>
+      <p>
+        <span>Total</span><strong>₹{{ order.total_amount }}</strong>
+      </p>
+    </div>
+    <h2>Tracking</h2>
+    <div class="timeline">
+      {% for event in order.status_history.all %}
+        <article>
+          <strong>{{ event.status }}</strong>
+          <p>
+            {{ event.timestamp|date:"d M Y, H:i" }}
+            {% if event.note %}
+              · {{ event.note }}
+            {% endif %}
+          </p>
+        </article>
+      {% endfor %}
+    </div>
+    <h2>Delivery address</h2>
+    <p>{{ order.delivery_address|linebreaksbr }}</p>
+  </section>
+{% endblock %}

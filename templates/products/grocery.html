@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="MarketVerse Grocery — fresh produce and everyday essentials.">
+    <title>MarketVerse | Grocery</title>
+    <link rel="stylesheet" href="{% static 'css/customer-navigation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/grocery.css' %}">
+  </head>
+  <body class="has-category-rail">
+    <header class="global-header">
+      <nav class="global-navbar page-container" aria-label="Primary navigation">
+        <a class="global-brand" href="{% url 'products:homepage' %}"><span>MARKET</span>VERSE</a>
+        <div class="global-links">
+          <a href="{% url 'products:homepage' %}">Home</a><a href="{% url 'products:fashion' %}">Fashion</a><a class="active"
+   aria-current="page"
+   href="{% url 'products:grocery' %}">Grocery</a><a href="{% url 'products:food' %}">Food</a><a href="{% url 'products:homepage' %}#about">About</a>
+        </div>
+        <div class="global-tools">
+          <label class="global-search">
+            <span>⌕</span><input type="search"
+       placeholder="Search MarketVerse"
+       aria-label="Search MarketVerse">
+          </label>
+          <a href="{% url 'products:wishlist' %}" aria-label="Wishlist">♡</a><a href="{% url 'cart:detail' %}" aria-label="Shopping bag">Bag</a><a href="{% url 'accounts:profile' %}">Account</a><a class="global-admin-link" href="{% url 'dashboard:home' %}">AD log</a>
+        </div>
+      </nav>
+    </header>
+    <nav class="category-side-nav grocery-rail"
+         aria-label="Grocery page sections">
+      <a class="side-nav-link"
+         href="#grocery-home"
+         title="Grocery Home"
+         data-label="Grocery Home">⌂</a><a class="side-nav-link" href="#shop" title="Shop" data-label="Shop">▦</a><a class="side-nav-link"
+   href="#categories"
+   title="Categories"
+   data-label="Categories">◫</a><a class="side-nav-link" href="#deals" title="Deals" data-label="Deals">%</a><a class="side-nav-link"
+   href="#brands"
+   title="Brands"
+   data-label="Brands">✦</a><a class="side-nav-link"
+   href="#footer"
+   title="Contact"
+   data-label="Contact">✉</a>
+    </nav>
+    <main>
+      <section class="hero page-container" id="grocery-home">
+        <div class="hero-copy">
+          <p class="fresh-label">Fresh. Natural. Trusted. 🌿</p>
+          <h1>
+            Fresh Groceries,
+            <br>
+            <span>Delivered to Your Doorstep</span>
+          </h1>
+          <p>Quality everyday essentials, fresh produce and pantry favourites, carefully selected for your home.</p>
+          <div class="button-row">
+            <a class="btn primary"
+               href="#products">Shop Now →</a><a class="btn secondary"
+   href="#deals">Explore Deals</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <span class="offer-bubble">UP TO<strong>50%</strong>OFF</span><img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+     alt="Fresh vegetables arranged in a green grocery basket">
+        </div>
+        <div class="hero-benefits">
+          <article>
+            <span>♧</span>
+            <div>
+              <strong>100% Fresh</strong><small>Quality Guaranteed</small>
+            </div>
+          </article>
+          <article>
+            <span>▣</span>
+            <div>
+              <strong>Fast Delivery</strong><small>On Time, Every Time</small>
+            </div>
+          </article>
+          <article>
+            <span>▤</span>
+            <div>
+              <strong>Secure Payment</strong><small>Protected Checkout</small>
+            </div>
+          </article>
+          <article>
+            <span>↻</span>
+            <div>
+              <strong>Easy Returns</strong><small>Hassle-Free</small>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="categories page-container"
+               id="categories"
+               aria-labelledby="category-title">
+        <h2 class="visually-hidden" id="category-title">Grocery categories</h2>
+        <div class="category-grid">
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Fresh fruit and vegetables"><strong>Fruits &amp; Vegetables</strong><small>45+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Milk and eggs"><strong>Dairy &amp; Eggs</strong><small>32+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Rice and pantry staples"><strong>Staples</strong><small>66+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Fresh bottled beverages"><strong>Beverages</strong><small>28+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Healthy breakfast bowl"><strong>Breakfast</strong><small>30+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Packaged snacks"><strong>Snacks</strong><small>46+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Personal care products"><strong>Personal Care</strong><small>40+ items</small></a>
+          <a href="#products">
+          <img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+               alt="Household cleaning essentials"><strong>Household</strong><small>36+ items</small></a>
+        </div>
+      </section>
+      <section class="promotions page-container" id="deals">
+        <article class="promo flash">
+          <div>
+            <span>⚡ FLASH DEALS</span>
+            <h3>25% OFF</h3>
+            <p>Fresh favourites at limited-time prices.</p>
+            <a href="#products">Shop Now →</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+               alt="Basket of fresh grocery deals">
+        </article>
+        <article class="promo organic">
+          <div>
+            <span>♧ ORGANIC STORE</span>
+            <h3>
+              100% Organic
+              <br>
+              Fresh Products
+            </h3>
+            <a href="#products">Shop Organic →</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1601039641847-7857b994d704?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+               alt="Organic avocado and leafy vegetables">
+        </article>
+        <article class="promo savings">
+          <div>
+            <span>♡ DAILY SAVINGS</span>
+            <h3>
+              Best Deals
+              <br>
+              Everyday
+            </h3>
+            <a href="#products">Explore Deals →</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+               alt="Fresh groceries for daily savings">
+        </article>
+      </section>
+      <span id="shop"></span>
+      <section class="products section page-container" id="products">
+        <header class="section-heading">
+          <div>
+            <span>Our favourites</span>
+            <h2>Popular Products</h2>
+          </div>
+          <a href="#products">View All →</a>
+        </header>
+        {% if database_error %}
+          <p class="database-message" role="alert">{{ database_error }}</p>
+        {% endif %}
+        <div class="product-grid"
+             data-product-grid
+             data-category="grocery"
+             data-api="{% url 'products:products_api' 'grocery' %}"
+             data-placeholder="{{ placeholder_image }}">
+          {% for product in products %}
+            <article class="product-card">
+              <div>
+                {% if product.discount_percent %}
+                  <span>{{ product.discount_percent }}% OFF</span>
+                {% endif %}
+                <img src="{{ product.primary_image_url|default:placeholder_image }}"
+                     alt="{{ product.name }}">
+              </div>
+              <h3>
+                <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+              </h3>
+              <small>{{ product.quantity_label|default:product.unit }}</small>
+              <p>{{ product.total_stock }} in stock</p>
+              <strong>₹{{ product.current_price }}
+                {% if product.unit %}
+                  / {{ product.unit }}
+                {% endif %}
+              </strong>
+              <button type="button" data-add-product="{{ product.id }}">🛒 Add to Cart</button>
+            </article>
+          {% empty %}
+            <div class="empty-state">
+              <strong>No Grocery products have been added yet.</strong><span>Fresh products will appear here after they are added.</span>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      <section class="lists page-container">
+        <article class="best-sellers">
+          <header>
+            <h2>Best Sellers</h2>
+            <a href="#products">View All →</a>
+          </header>
+          <ol>
+            <li>
+              <img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&amp;fit=crop&amp;w=120&amp;q=80"
+                   alt="Almonds"><span><strong>Almonds</strong><small>200 g</small></span><b>₹399</b>
+            </li>
+            <li>
+              <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&amp;fit=crop&amp;w=120&amp;q=80"
+                   alt="Honey"><span><strong>Honey</strong><small>250 g</small></span><b>₹249</b>
+            </li>
+            <li>
+              <img src="https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&amp;fit=crop&amp;w=120&amp;q=80"
+                   alt="Green tea"><span><strong>Green Tea</strong><small>100 g</small></span><b>₹299</b>
+            </li>
+            <li>
+              <img src="https://images.unsplash.com/photo-1614961233913-a5113a4a34ed?auto=format&amp;fit=crop&amp;w=120&amp;q=80"
+                   alt="Oats"><span><strong>Oats</strong><small>500 g</small></span><b>₹249</b>
+            </li>
+          </ol>
+        </article>
+        <article class="arrivals">
+          <header>
+            <h2>New Arrivals</h2>
+            <a href="#products">View All →</a>
+          </header>
+          <div>
+            <figure>
+              <span>NEW</span><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=350&amp;q=80"
+     alt="Quinoa">
+              <figcaption>Quinoa<small>500 g · ₹349</small></figcaption>
+            </figure>
+            <figure>
+              <span>NEW</span><img src="https://images.unsplash.com/photo-1525385133512-2f3bdd039054?auto=format&amp;fit=crop&amp;w=350&amp;q=80"
+     alt="Coconut water">
+              <figcaption>Coconut Water<small>1 L · ₹249</small></figcaption>
+            </figure>
+            <figure>
+              <span>NEW</span><img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&amp;fit=crop&amp;w=350&amp;q=80"
+     alt="Chia seeds">
+              <figcaption>Chia Seeds<small>250 g · ₹329</small></figcaption>
+            </figure>
+            <figure>
+              <span>NEW</span><img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&amp;fit=crop&amp;w=350&amp;q=80"
+     alt="Peanut butter">
+              <figcaption>Peanut Butter<small>340 g · ₹399</small></figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+      <section class="app-banner page-container">
+        <div>
+          <span>MARKETVERSE IN YOUR POCKET</span>
+          <h2>Shop Anywhere With MarketVerse</h2>
+          <p>Fresh groceries, wherever your day takes you.</p>
+          <div>
+            <a href="#">▶ Google Play</a><a href="#">● App Store</a>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1601972602237-8c79241e468b?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+             alt="Fresh vegetables ready for mobile grocery shopping">
+      </section>
+      <section class="brands section page-container" id="brands">
+        <header class="section-heading">
+          <div>
+            <span>Chosen names</span>
+            <h2>Brands We Trust</h2>
+          </div>
+        </header>
+        <div class="brand-row">
+          <span>Amul</span><span>Tropicana</span><span>QUAKER</span><span>Dole</span><span>Kellogg's</span><span>Organic Valley</span>
+        </div>
+      </section>
+      <section class="community page-container">
+        <div class="testimonials">
+          <header class="section-heading">
+            <div>
+              <span>Our community</span>
+              <h2>What Our Customers Say</h2>
+            </div>
+          </header>
+          <div>
+            <article>
+              <b>★★★★★</b>
+              <p>“Great quality products and super-fast delivery. Highly recommended.”</p>
+              <strong>Sarah Johnson</strong>
+            </article>
+            <article>
+              <b>★★★★★</b>
+              <p>“I love the organic options and amazing deals. My go-to store.”</p>
+              <strong>Michael Brown</strong>
+            </article>
+            <article>
+              <b>★★★★★</b>
+              <p>“Everything is fresh and the service is excellent.”</p>
+              <strong>Emily Davis</strong>
+            </article>
+          </div>
+        </div>
+        <aside class="why-us">
+          <div>
+            <h2>Why Shop With Us?</h2>
+            <p>✓ Fresh Quality Products</p>
+            <p>✓ On-Time Delivery</p>
+            <p>✓ Dedicated Customer Support</p>
+            <p>✓ Simple Returns</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+               alt="Basket filled with fresh quality groceries">
+        </aside>
+      </section>
+      <section class="blog section page-container">
+        <header class="section-heading">
+          <div>
+            <span>From our journal</span>
+            <h2>Fresh Ideas</h2>
+          </div>
+        </header>
+        <div>
+          <article>
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                 alt="Healthy breakfast ideas">
+            <h3>10 Healthy Breakfast Ideas</h3>
+            <a href="#">Read article →</a>
+          </article>
+          <article>
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                 alt="Summer fruits">
+            <h3>Summer Fruits You Should Eat Daily</h3>
+            <a href="#">Read article →</a>
+          </article>
+          <article>
+            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
+                 alt="Fresh produce at a market">
+            <h3>Benefits of Buying Fresh Produce</h3>
+            <a href="#">Read article →</a>
+          </article>
+        </div>
+      </section>
+      <section class="newsletter page-container">
+        <div>
+          <span>✉</span>
+          <div>
+            <h2>Fresh Updates, Delivered</h2>
+            <p>Get fresh offers, updates and healthy tips.</p>
+          </div>
+        </div>
+        <form>
+          <label class="visually-hidden" for="grocery-email">Email</label>
+          <input id="grocery-email"
+                 type="email"
+                 placeholder="Enter your email address"><button type="button">Subscribe</button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer" id="footer">
+      <div class="footer-grid page-container">
+        <div>
+          <a class="brand light"
+             href="{% url 'products:homepage' %}"><span>◒</span><strong>MarketVerse</strong><small>GROCERY</small></a>
+          <p>Fresh groceries and everyday essentials, carefully selected for your home.</p>
+        </div>
+        <div>
+          <h3>Shop</h3>
+          <a href="#products">All Products</a><a href="#categories">Fruits &amp; Vegetables</a><a href="#categories">Dairy &amp; Eggs</a><a href="#categories">Food &amp; Pantry</a>
+        </div>
+        <div>
+          <h3>Customer Service</h3>
+          <a href="#">Help Centre</a><a href="#">Track Order</a><a href="#">Returns</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#">About</a><a href="#">Careers</a><a href="#">Privacy</a>
+        </div>
+        <div>
+          <h3>My Account</h3>
+          <a href="#">Orders</a><a href="#">Wishlist</a><a href="#">Addresses</a>
+        </div>
+      </div>
+      <div class="footer-bottom page-container">© 2026 MarketVerse Grocery · Fresh choices, every day.</div>
+    </footer>
+    <script src="{% static 'js/customer-products.js' %}"></script>
+  </body>
+</html>

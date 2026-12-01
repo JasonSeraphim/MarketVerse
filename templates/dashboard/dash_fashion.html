@@ -1,0 +1,274 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketVerse Admin | Add Fashion Product</title>
+    <link rel="stylesheet" href="{% static 'css/dash_fashion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/integrations.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav aria-label="Admin navigation">
+        <p>WORKSPACE</p>
+        <a href="{% url 'dashboard:home' %}"><span>▦</span>Dashboard</a><a class="active" href="{% url 'dashboard:product_create' 'fashion' %}"><span>◇</span>Fashion</a><a href="{% url 'dashboard:product_create' 'grocery' %}"><span>♧</span>Grocery</a><a href="{% url 'dashboard:product_create' 'food' %}"><span>◉</span>Food</a>
+      </nav>
+      <a class="back-store" href="{% url 'products:homepage' %}">← Back to Store</a>
+    </aside>
+    <div class="admin-shell">
+      <header class="topbar">
+        <label class="top-search">
+          <span>⌕</span><input type="search"
+       placeholder="Search products or entries..."
+       aria-label="Search products or entries">
+        </label>
+        <div class="top-actions">
+          <time datetime="{% now 'Y-m-d' %}">{% now "d M Y" %}</time><button type="button" aria-label="Notifications">♢<i aria-hidden="true">!</i></button><span class="avatar">AD</span>
+          <div>
+            <strong>Admin</strong><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'dashboard:home' %}">Dashboard</a><span>/</span><a href="{% url 'dashboard:product_create' 'fashion' %}">Fashion</a><span>/</span><strong>Add Product</strong>
+        </nav>
+        <header class="page-heading">
+          <div>
+            <p>FASHION INVENTORY</p>
+            <h1>Add Fashion Product</h1>
+            <span>Enter clothing information, pricing, variants and stock details.</span>
+          </div>
+          <div class="heading-actions">
+            <a class="data-button"
+               href="{% url 'dashboard:bulk_data' 'fashion' %}"><span aria-hidden="true">▦</span> Data</a><span class="category-mark">◇ FASHION</span>
+          </div>
+        </header>
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}" role="alert">{{ message }}</div>
+        {% endfor %}
+        {% if form.errors %}<div class="flash error" role="alert">{{ form.errors }}</div>{% endif %}
+        <form action="{% url 'dashboard:product_create' 'fashion' %}"
+              method="post"
+              enctype="multipart/form-data"
+              data-api="{% url 'dashboard:product_create' 'fashion' %}">
+          {% csrf_token %}
+          <section class="form-card">
+            <header>
+              <span>01</span>
+              <div>
+                <h2>Basic Information</h2>
+                <p>Describe the product and where it belongs.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid">
+              <div>
+                <label for="fashion-name">Product Name</label>
+                <input id="fashion-name"
+                       name="name"
+                       type="text"
+                       placeholder="e.g. Classic Oxford Shirt"
+                       required>
+              </div>
+              <div>
+                <label for="fashion-subcategory">Subcategory</label>
+                <select id="fashion-subcategory" name="subcategory" required>
+                  <option value="">Select subcategory</option>
+                  <option>T-Shirts</option>
+                  <option>Shirts</option>
+                  <option>Trousers</option>
+                  <option>Pajamas</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="fashion-description">Description</label>
+                <textarea id="fashion-description" name="description" placeholder="Describe materials, fit and key details...">
+
+</textarea>
+              </div>
+              <div class="full">
+                <label for="fashion-tags">Tags</label>
+                <input id="fashion-tags"
+                       name="tags"
+                       type="text"
+                       placeholder="casual, summer, cotton"><small>Separate tags with commas.</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>02</span>
+              <div>
+                <h2>Pricing</h2>
+                <p>Set the selling price and optional discount.</p>
+              </div>
+            </header>
+            <fieldset class="form-grid three">
+              <div>
+                <label for="fashion-price">Price (₹)</label>
+                <input id="fashion-price"
+                       name="price"
+                       type="number"
+                       min="0"
+                       placeholder="1599"
+                       required>
+              </div>
+              <div>
+                <label for="fashion-discount">Discount Percentage</label>
+                <input id="fashion-discount"
+                       name="discount"
+                       type="number"
+                       min="0"
+                       max="100"
+                       placeholder="10">
+              </div>
+              <div>
+                <label for="fashion-original">Original Price (₹)</label>
+                <input id="fashion-original"
+                       name="original_price"
+                       type="number"
+                       min="0"
+                       placeholder="1799">
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>03</span>
+              <div>
+                <h2>Size, Colour &amp; Stock</h2>
+                <p>Enter stock for each product variant.</p>
+              </div>
+            </header>
+            <fieldset class="variants">
+              <legend class="visually-hidden">Fashion variants</legend>
+              <div class="variant-head">
+                <span>Variant</span><span>Size</span><span>Colour</span><span>Stock</span>
+              </div>
+              <div class="variant-row">
+                <strong>Variant 1</strong>
+                <label>
+                  <span class="visually-hidden">Variant 1 size</span>
+                  <select name="size_1">
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 1 colour</span><input name="colour_1" type="text" value="Black">
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 1 stock</span><input name="stock_1"
+       type="number"
+       min="0"
+       value="10">
+                </label>
+              </div>
+              <div class="variant-row">
+                <strong>Variant 2</strong>
+                <label>
+                  <span class="visually-hidden">Variant 2 size</span>
+                  <select name="size_2">
+                    <option>M</option>
+                    <option>S</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 2 colour</span><input name="colour_2" type="text" value="White">
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 2 stock</span><input name="stock_2"
+       type="number"
+       min="0"
+       value="12">
+                </label>
+              </div>
+              <div class="variant-row">
+                <strong>Variant 3</strong>
+                <label>
+                  <span class="visually-hidden">Variant 3 size</span>
+                  <select name="size_3">
+                    <option>L</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 3 colour</span><input name="colour_3" type="text" value="Navy">
+                </label>
+                <label>
+                  <span class="visually-hidden">Variant 3 stock</span><input name="stock_3"
+       type="number"
+       min="0"
+       value="8">
+                </label>
+              </div>
+              <button class="add-row" type="button">＋ Add Another Variant</button>
+            </fieldset>
+          </section>
+          <section class="form-card">
+            <header>
+              <span>04</span>
+              <div>
+                <h2>Product Media</h2>
+                <p>Upload the primary product image.</p>
+              </div>
+            </header>
+            <fieldset class="media-grid">
+              <div>
+                <label class="upload-placeholder" for="fashion-file">
+                  <span>⇧</span><strong>Choose an image file</strong><small>JPG, PNG or WEBP · Maximum 5 MB</small>
+                </label>
+                <input class="hidden-file"
+                       id="fashion-file"
+                       name="product_image"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp">
+                <label for="fashion-image">Fallback Image URL (optional)</label>
+                <input id="fashion-image"
+                       name="image_url"
+                       type="url"
+                       placeholder="https://example.com/product-image.jpg"><small>The uploaded file is resized, compressed and stored in local Django media.</small>
+              </div>
+              <div class="image-preview">
+                <span>▧</span><strong>Product Preview</strong><small>Image ready after selection</small>
+              </div>
+            </fieldset>
+          </section>
+          <section class="form-card status-card">
+            <header>
+              <span>05</span>
+              <div>
+                <h2>Product Status</h2>
+                <p>Choose how this item appears in the store.</p>
+              </div>
+            </header>
+            <fieldset>
+              <label class="toggle-row">
+                <input name="featured" type="checkbox"><span><strong>Featured Product</strong><small>Highlight this item in featured areas.</small></span>
+              </label>
+              <label class="toggle-row">
+                <input name="active" type="checkbox" checked><span><strong>Active Product</strong><small>Make this product visible to customers.</small></span>
+              </label>
+            </fieldset>
+          </section>
+          <footer class="form-actions">
+            <a href="{% url 'dashboard:home' %}">Cancel</a><button type="submit">Save Fashion Product</button>
+          </footer>
+        </form>
+      </main>
+    </div>
+    <script src="{% static 'js/product-form.js' %}"></script>
+  </body>
+</html>

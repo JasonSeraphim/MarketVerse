@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MarketVerse Admin | {{ category_name }} Bulk Import</title>
+    <link rel="stylesheet"
+          href="{% static 'css/dash_'|add:category|add:'.css' %}">
+    <link rel="stylesheet" href="{% static 'css/integrations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bulk-import.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav aria-label="Admin navigation">
+        <p>WORKSPACE</p>
+        <a href="{% url 'dashboard:home' %}"><span>▦</span>Dashboard</a>
+        <a class="{% if category == 'fashion' %} active {% endif %}"
+           href="{% url 'dashboard:product_create' 'fashion' %}"><span>◇</span>Fashion</a>
+        <a class="{% if category == 'grocery' %} active {% endif %}"
+           href="{% url 'dashboard:product_create' 'grocery' %}"><span>♧</span>Grocery</a>
+        <a class="{% if category == 'food' %} active {% endif %}"
+           href="{% url 'dashboard:product_create' 'food' %}"><span>◉</span>Food</a>
+      </nav>
+      <a class="back-store" href="{% url 'products:homepage' %}">← Back to Store</a>
+    </aside>
+    <div class="admin-shell">
+      <header class="topbar">
+        <label class="top-search">
+          <span>⌕</span><input type="search"
+       placeholder="Search products or entries..."
+       aria-label="Search products or entries">
+        </label>
+        <div class="top-actions">
+          <span class="avatar">AD</span>
+          <div>
+            <strong>Admin</strong><small>Administrator</small>
+          </div>
+        </div>
+      </header>
+      <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{% url 'dashboard:home' %}">Dashboard</a><span>/</span><a href="{% url 'dashboard:product_create' category %}">{{ category_name }}</a><span>/</span><strong>Bulk Data Import</strong>
+        </nav>
+        <header class="page-heading">
+          <div>
+            <p>{{ category|upper }} INVENTORY</p>
+            <h1>{{ category_name }} Bulk Data Import</h1>
+            <span>Import several products from the MarketVerse Excel template.</span>
+          </div>
+          <span class="category-mark">▦ {{ category|upper }}</span>
+        </header>
+        <section class="import-card">
+          <div class="import-step">
+            <span>01</span>
+            <div>
+              <h2>Download the template</h2>
+              <p>The workbook contains correctly labeled Fashion, Food and Grocery worksheets.</p>
+            </div>
+          </div>
+          <a class="template-button" href="{% url 'dashboard:template' %}">⇩ Download Excel Template</a>
+        </section>
+        <form class="import-card upload-card"
+              method="post"
+              data-import-api="{% url 'dashboard:import_api' category %}"
+              enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="import-step">
+            <span>02</span>
+            <div>
+              <h2>Upload completed workbook</h2>
+              <p>Only the {{ category_name }} worksheet will be imported. Existing product IDs are updated.</p>
+            </div>
+          </div>
+          <label class="workbook-picker" for="workbook">
+            <span>⇧</span><strong>Choose .xlsx workbook</strong><small>Maximum file size: 5 MB</small>
+          </label>
+          <input id="workbook"
+                 name="workbook"
+                 type="file"
+                 accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                 required>
+          <div class="selected-file" aria-live="polite">No workbook selected</div>
+          <button class="import-button" type="submit">Upload {{ category_name }} Data</button>
+        </form>
+        <section class="import-result" hidden aria-live="polite">
+        </section>
+      </main>
+    </div>
+    <script src="{% static 'js/bulk-import.js' %}"></script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>MarketVerse Admin | Orders</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand"
+         href="{% url 'dashboard:home' %}"><span>MV</span><strong>MarketVerse</strong><small>ADMIN CONSOLE</small></a>
+      <nav>
+        <p>WORKSPACE</p>
+        <a href="{% url 'dashboard:home' %}">▦ Dashboard</a><a class="active"
+   href="{% url 'dashboard:orders' %}">Orders</a>
+      </nav>
+    </aside>
+    <div class="admin-shell">
+      <main>
+        <header class="page-heading">
+          <div>
+            <p>FULFILMENT</p>
+            <h1>Orders</h1>
+          </div>
+        </header>
+        {% for message in messages %}
+          <div class="flash {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        <section class="panel recent-entries">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                  <tr>
+                    <td>{{ order.order_number }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>
+                      <form method="post"
+                            action="{% url 'dashboard:update_order' order.order_number %}">
+                        {% csrf_token %}
+                        <select name="status">
+                          {% for value,label in order.Status.choices %}
+                            <option value="{{ value }}"
+                                    {% if order.status == value %} selected {% endif %}>{{ label }}</option>
+                          {% endfor %}
+                        </select>
+                        <input name="note" placeholder="Optional note"><button>Update</button>
+                      </form>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="5">No orders yet.</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

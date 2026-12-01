@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}
+  Wishlist | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card wide">
+    <h1>Your wishlist</h1>
+    {% for item in items %}
+      <article class="line-item">
+        <img src="{{ item.product.primary_image_url|default:'https://placehold.co/200?text=MV' }}">
+        <div>
+          <a href="{{ item.product.get_absolute_url }}"><strong>{{ item.product.name }}</strong></a>
+        </div>
+        <strong>₹{{ item.product.current_price }}</strong>
+      </article>
+    {% empty %}
+      <p>Your wishlist is empty.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

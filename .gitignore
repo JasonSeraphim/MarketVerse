@@ -1,0 +1,22 @@
+firebase-service-account.json
+serviceAccountKey.json
+credentials/
+*.pem
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.venv/
+temp_uploads/
+db.sqlite3
+media/products/
+staticfiles/
+~$*.xlsx
+!data/MarketVerse_Bulk_Upload_Template.xlsx
+.DS_Store
+
+# Local account credentials
+Password.txt

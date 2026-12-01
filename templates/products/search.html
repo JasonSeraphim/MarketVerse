@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}
+  Search | MarketVerse
+{% endblock %}
+{% block content %}
+  <section class="app-card wide">
+    <h1>
+      Search results
+      {% if query %}
+        for “{{ query }}”
+      {% endif %}
+    </h1>
+    <div class="product-list">
+      {% for product in products %}
+        <article class="line-item">
+          <img src="{{ product.primary_image_url|default:'https://placehold.co/200?text=MV' }}">
+          <div>
+            <a href="{{ product.get_absolute_url }}"><strong>{{ product.name }}</strong></a>
+            <p>{{ product.category.name }} · {{ product.subcategory.name }}</p>
+          </div>
+          <strong>₹{{ product.current_price }}</strong>
+        </article>
+      {% empty %}
+        <p>No matching products.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {% block title %}
+        MarketVerse
+      {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/customer-navigation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="global-header">
+      <nav class="global-navbar page-container">
+        <a class="global-brand" href="{% url 'products:homepage' %}"><span>MARKET</span>VERSE</a>
+        <div class="global-links">
+          <a href="{% url 'products:homepage' %}">Home</a><a href="{% url 'products:fashion' %}">Fashion</a><a href="{% url 'products:grocery' %}">Grocery</a><a href="{% url 'products:food' %}">Food</a>
+        </div>
+        <div class="global-tools">
+          <form class="global-search" action="{% url 'products:search' %}">
+            <span>⌕</span><input name="q" type="search" placeholder="Search MarketVerse">
+          </form>
+          <a href="{% url 'products:wishlist' %}">♡</a><a href="{% url 'cart:detail' %}">Bag <span data-cart-count>{{ cart_count }}</span></a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'accounts:profile' %}">{{ user.username }}</a>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button class="link-button">Logout</button>
+            </form>
+          {% else %}
+            <a href="{% url 'accounts:login' %}">Login</a>
+          {% endif %}
+          {% if user.is_marketverse_admin %}
+            <a href="{% url 'dashboard:home' %}">Admin</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+    <main class="app-main page-container">
+      {% for message in messages %}
+        <div class="notice {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    <script src="{% static 'js/customer-products.js' %}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

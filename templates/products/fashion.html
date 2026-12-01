@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+          content="MarketVerse Fashion — modern essentials and curated everyday style.">
+    <title>MarketVerse | Fashion</title>
+    <link rel="stylesheet" href="{% static 'css/customer-navigation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fashion.css' %}">
+  </head>
+  <body class="has-category-rail">
+    <header class="global-header">
+      <nav class="global-navbar page-container" aria-label="Primary navigation">
+        <a class="global-brand" href="{% url 'products:homepage' %}"><span>MARKET</span>VERSE</a>
+        <div class="global-links">
+          <a href="{% url 'products:homepage' %}">Home</a><a class="active"
+   aria-current="page"
+   href="{% url 'products:fashion' %}">Fashion</a><a href="{% url 'products:grocery' %}">Grocery</a><a href="{% url 'products:food' %}">Food</a><a href="{% url 'products:homepage' %}#about">About</a>
+        </div>
+        <div class="global-tools">
+          <label class="global-search">
+            <span>⌕</span><input type="search"
+       placeholder="Search MarketVerse"
+       aria-label="Search MarketVerse">
+          </label>
+          <a href="{% url 'products:wishlist' %}" aria-label="Wishlist">♡</a><a href="{% url 'cart:detail' %}" aria-label="Shopping bag">Bag</a><a href="{% url 'accounts:profile' %}">Account</a><a class="global-admin-link" href="{% url 'dashboard:home' %}">AD log</a>
+        </div>
+      </nav>
+    </header>
+    <nav class="category-side-nav fashion-rail"
+         aria-label="Fashion page sections">
+      <a class="side-nav-link"
+         href="#fashion-home"
+         title="Fashion Home"
+         data-label="Fashion Home">⌂</a><a class="side-nav-link"
+   href="#new-arrivals"
+   title="New Arrivals"
+   data-label="New Arrivals">✦</a><a class="side-nav-link"
+   href="#products"
+   title="Products"
+   data-label="Products">▦</a><a class="side-nav-link"
+   href="#collections"
+   title="Collections"
+   data-label="Collections">◫</a><a class="side-nav-link"
+   href="#featured"
+   title="Featured"
+   data-label="Featured">★</a><a class="side-nav-link"
+   href="#about"
+   title="About Fashion"
+   data-label="About">ⓘ</a>
+    </nav>
+    <main>
+      <section class="hero page-container" id="fashion-home">
+        <div class="hero-title">
+          <h1>
+            DIVE INTO A WORLD OF ENDLESS
+            <br>
+            FASHION POSSIBILITIES
+          </h1>
+          <p>Elevate your wardrobe with carefully curated pieces designed for modern everyday style.</p>
+        </div>
+        <div class="fashion-collage">
+          <article class="panel model-panel">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&amp;fit=crop&amp;w=1000&amp;q=90"
+                 alt="Man wearing a crisp white shirt and tailored trousers"><span class="label label-top">White Shirt
+              <br>
+              <strong>₹1,299</strong></span><span class="label label-bottom">Classic Jeans
+                <br>
+                <strong>₹1,899</strong></span>
+            </article>
+            <div class="collage-center">
+              <div class="hero-actions">
+                <a class="fashion-btn dark"
+                   href="#products">SHOP NOW <span>⟶</span></a><a class="fashion-btn light"
+   href="#collections">EXPLORE COLLECTION</a>
+              </div>
+              <article class="panel portrait-panel">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=900&amp;q=90"
+                     alt="Portrait of a man in a minimal white knit">
+                <p>
+                  <small>TRENDING</small>Awesome
+                  <br>
+                  <strong>Collection</strong>
+                </p>
+              </article>
+            </div>
+            <article class="panel formal-panel">
+              <img src="https://images.unsplash.com/photo-1610652492500-ded49ceeb378?auto=format&amp;fit=crop&amp;w=900&amp;q=90"
+                   alt="Man in a refined formal white shirt">
+              <div class="formal-info">
+                <span>₹3,499</span><strong>Formal Set</strong><span>⟶</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="collection page-container" id="collections">
+          <header class="section-title" id="new-arrivals">
+            <p>01 / Curated edit</p>
+            <h2>FEATURED COLLECTION</h2>
+          </header>
+          <div class="collection-strip">
+            <article>
+              <img src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                   alt="Classic shirt collection"><span>Classic Shirts</span>
+            </article>
+            <article>
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                   alt="Relaxed T-shirt collection"><span>Relaxed T-Shirts</span>
+            </article>
+            <article>
+              <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&amp;fit=crop&amp;w=700&amp;q=85"
+                   alt="Tailored trouser collection"><span>Tailored Trousers</span>
+            </article>
+            <article class="featured">
+              <span class="new">NEW</span><img src="https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&amp;fit=crop&amp;w=850&amp;q=90"
+     alt="Model wearing the MarketVerse formal collection">
+              <div>
+                <strong>Formal Collection</strong><small>Starting from ₹2,499</small>
+              </div>
+            </article>
+            <article>
+              <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                   alt="Minimal lounge wear"><span>Minimal Pajamas</span>
+            </article>
+            <article>
+              <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                   alt="Weekend fashion essentials"><span>Weekend Essentials</span>
+            </article>
+          </div>
+        </section>
+        <section class="story page-container" id="featured">
+          <div class="story-copy">
+            <p>02 / The MarketVerse edit</p>
+            <h2>
+              ELEVATE YOUR WARDROBE
+              <br>
+              WITH OUR FASHION FINDS
+            </h2>
+            <span>Explore thoughtfully curated pieces made for work, weekends and everything in between.</span>
+          </div>
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&amp;fit=crop&amp;w=1400&amp;q=90"
+                 alt="Modern menswear editorial portrait"><span class="story-note">OUR NEW COLLECTION INTRODUCTION</span><a href="#products" aria-label="Explore the collection">↗</a>
+          </div>
+        </section>
+        <section class="products page-container" id="products">
+          <header class="section-title">
+            <p>03 / Shop the edit</p>
+            <h2>FASHION AT YOUR FINGERTIPS</h2>
+            <nav class="product-tabs" aria-label="Product categories">
+              <a class="active" href="#products">All</a><a href="#products">T-Shirts</a><a href="#products">Shirts</a><a href="#products">Trousers</a><a href="#products">Pajamas</a>
+            </nav>
+          </header>
+          {% if database_error %}
+            <p class="database-message" role="alert">{{ database_error }}</p>
+          {% endif %}
+          <div class="product-grid"
+               data-product-grid
+               data-category="fashion"
+               data-api="{% url 'products:products_api' 'fashion' %}"
+               data-placeholder="{{ placeholder_image }}">
+            {% for product in products %}
+              <article class="product-card">
+                <div class="product-image">
+                  {% if product.discount_percent %}
+                    <span>{{ product.discount_percent }}% OFF</span>
+                  {% elif product.is_featured %}
+                    <span>FEATURED</span>
+                  {% endif %}
+                  <button type="button" aria-label="Save {{ product.name }}">♡</button><img src="{{ product.primary_image_url|default:placeholder_image }}"
+     alt="{{ product.name }}">
+                </div>
+                <p>{{ product.subcategory.name }}</p>
+                <h3>
+                  <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                </h3>
+                <footer>
+                  <strong>₹{{ product.current_price }}</strong><button type="button"
+        data-add-product="{{ product.id }}"
+        aria-label="Add {{ product.name }} to bag">＋</button>
+                </footer>
+              </article>
+            {% empty %}
+              <div class="empty-state">
+                <strong>No Fashion products have been added yet.</strong><span>New styles will appear here after they are added.</span>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+        <section class="editorial-banner page-container" id="about">
+          <div>
+            <p>THE NEW UNIFORM</p>
+            <h2>
+              MODERN
+              <br>
+              ESSENTIALS
+            </h2>
+            <h3>Designed for the Everyday</h3>
+            <span>Timeless pieces.
+              <br>
+              Effortless style.</span><a href="#products">Discover the Collection →</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=90"
+               alt="Man wearing timeless modern essentials">
+        </section>
+        <section class="feature-row page-container">
+          <article>
+            <span>01</span><strong>Premium Materials</strong>
+          </article>
+          <article>
+            <span>02</span><strong>Modern Fit</strong>
+          </article>
+          <article>
+            <span>03</span><strong>Easy Returns</strong>
+          </article>
+          <article>
+            <span>04</span><strong>Secure Shopping</strong>
+          </article>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-main page-container">
+          <div>
+            <a class="brand" href="{% url 'products:homepage' %}">MARKETVERSE <span>/ FASHION</span></a>
+            <p>Considered style for modern everyday life.</p>
+          </div>
+          <div>
+            <strong>EXPLORE</strong><a href="#products">New Arrivals</a><a href="#collection">Collections</a><a href="#products">Essentials</a>
+          </div>
+          <div>
+            <strong>INFORMATION</strong><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contact</a>
+          </div>
+          <div>
+            <strong>FOLLOW</strong><a href="#">Instagram</a><a href="#">Pinterest</a>
+          </div>
+        </div>
+        <div class="footer-bottom page-container">
+          <span>© 2026 MARKETVERSE</span><a href="{% url 'products:homepage' %}">BACK TO MARKETVERSE ↗</a>
+        </div>
+      </footer>
+      <script src="{% static 'js/customer-products.js' %}"></script>
+    </body>
+  </html>
